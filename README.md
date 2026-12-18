@@ -2,7 +2,7 @@
 
 **Editor independiente de patrones compatible con el KORG SQ-64 — v0.2.9**
 
-Desarrollado por **Oliver Velazquez** · lic.velazquezr1@gmail.com
+Desarrollado por **Oliver Velazquez** · lic.velazquezr1@gmail.com y asistido con IA
 
 SQ64 Studio permite crear, editar y organizar secuencias del SQ-64 desde una computadora con Windows, importar archivos MIDI y enviarlos al proyecto activo del hardware. Es un proyecto de la comunidad, gratuito y de código abierto.
 
