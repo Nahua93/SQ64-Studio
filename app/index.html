@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SQ64 Studio · Editor local</title>
+<style>
+:root{color-scheme:dark;--bg:#111519;--panel:#191e24;--line:#303943;--text:#e9eff4;--muted:#98a6b1;--accent:#72dcc0;--a:#76d9c4;--b:#e6b676;--c:#b4a2e9;--d:#e58d97}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}button,input,select{font:inherit;color:inherit}button,select,input{border:1px solid var(--line);background:#252c34;border-radius:6px;padding:9px 11px}button{cursor:pointer;font-weight:600}button:hover:not(:disabled){background:#38444e}button:disabled{opacity:.38;cursor:not-allowed}button.primary{color:#07251e;background:var(--accent);border-color:var(--accent)}button.primary:hover:not(:disabled){background:#a9f3de}button.danger{color:#ffd3d4;border-color:#70444a}button.active{color:var(--accent);border-color:var(--accent);background:#203934}input[type=number]{width:79px}h1,h2,h3,p{margin:0}h1{letter-spacing:-1px;font-size:23px}h2{font-size:21px;letter-spacing:-.4px}h3{font-size:13px}label,.sub,.muted{color:var(--muted);font-size:12px}header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;border-bottom:1px solid var(--line);background:#161b20}.brand{display:flex;gap:12px;align-items:center}.logo{width:36px;height:36px;border-radius:9px;background:var(--accent);display:grid;grid-template-columns:repeat(3,5px);gap:3px;padding:8px;align-content:center;justify-content:center}.logo span{height:5px;background:#163f36;border-radius:1px}.pill{padding:5px 10px;border:1px solid var(--line);border-radius:100px;color:var(--muted);font-size:12px}.pill.ok{color:var(--accent);border-color:#39695e}.app{display:grid;grid-template-columns:275px minmax(0,1fr);min-height:calc(100vh - 76px)}aside{padding:20px 16px;background:#161b20;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:20px}.section{display:flex;flex-direction:column;gap:9px}.section+.section{border-top:1px solid var(--line);padding-top:18px}.section label{display:flex;flex-direction:column;gap:5px}.section select{width:100%}.main{padding:22px 26px;min-width:0}.top{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}.name{width:min(420px,100%);font-size:22px;font-weight:650;background:transparent;border:0;border-bottom:1px solid var(--line);padding:3px 0;outline:none}.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tools label{display:flex;gap:5px;align-items:center}.section .row{display:flex;gap:6px}.section .row>*{flex:1}.trackbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}.track{display:flex;align-items:center;gap:10px;justify-content:flex-start;min-height:58px;text-align:left}.track strong{font-size:19px;color:var(--tc)}.track small{display:block;color:var(--muted);font-size:11px}.track.sel{border-color:var(--tc);background:#273338}.patternbar{display:grid;grid-template-columns:repeat(16,minmax(29px,1fr));gap:4px;margin-top:6px;margin-bottom:16px}.pat{padding:7px 0;font-size:12px;color:var(--muted)}.pat.exists{color:var(--text);background:#303c45}.pat.opaque{color:#f2c67b;border-color:#98733f}.pat.opaque.sel{box-shadow:inset 0 0 0 1px #f2c67b}.protected-note{color:#f2c67b;font-size:12px;line-height:1.5}.pat.sel{border-color:var(--tc);color:var(--tc);background:#263b38}.editor{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#181e24}.editorhead{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.editorhead .tools button{padding:6px 9px}.gridwrap{overflow:auto;max-height:510px}.pgrid{display:grid;grid-template-columns:70px repeat(16,minmax(23px,1fr));min-width:565px;gap:1px;background:#303942;padding:1px}.ghead{background:#222a31;color:#afbcc7;display:grid;place-items:center;height:25px;font-size:11px;font-variant-numeric:tabular-nums;position:sticky;top:0;z-index:1}.ghead.bar{color:var(--accent);font-weight:bold}.key{background:#e7e9e6;color:#263238;font-size:11px;padding:2px 8px;text-align:right;display:flex;justify-content:space-between;align-items:center;min-height:19px}.key.sharp{background:#242d36;color:#c0cbd2}.key.drum{background:#27323a;color:#cbd6de;min-height:28px}.cell{padding:0;border:0;border-radius:0;min-height:19px;background:#202832;position:relative}.cell.sharp{background:#1b222b}.cell.beat{border-left:2px solid #52606a}.cell.on,.cell.on:hover{background:var(--tc)}.cell.ghost{background:#63727d}.cell.out{opacity:.3}.cell:hover:not(:disabled){background:#435761}.cell.drum{min-height:28px}.editorfoot{padding:12px 15px;display:flex;gap:15px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line)}.notice{margin-top:13px;color:var(--muted);font-size:12px}.status{background:#11171c;border:1px solid var(--line);border-radius:7px;padding:10px;min-height:70px;word-break:break-word;color:#b9c7d0;font-size:12px}.status.err{border-color:#9a575e;color:#f5b6bc}.meter{height:3px;border-radius:4px;background:#303943;overflow:hidden}.meter>div{height:100%;width:0;background:var(--accent);transition:width .2s}details{color:var(--muted);font-size:12px;line-height:1.5}summary{cursor:pointer}footer{color:var(--muted);font-size:11px;margin:14px 0}.hidden{display:none!important}.empty{padding:45px;text-align:center;display:grid;gap:10px;justify-items:center}dialog{max-width:500px;background:#1d252c;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:22px}dialog::backdrop{background:#0009}.dialogbuttons{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:900px){.app{grid-template-columns:215px minmax(0,1fr)}.main{padding:15px}.patternbar{grid-template-columns:repeat(8,1fr)}.trackbar{gap:4px}.track{padding:6px;min-height:48px}.track small{display:none}}@media(max-width:690px){.app{display:flex;flex-direction:column}aside{border-right:0;border-bottom:1px solid var(--line)}.trackbar{grid-template-columns:repeat(4,1fr)}header{padding:10px}.main{padding:12px}}
+.timing-strip{padding:11px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-end}.controlgroup{display:flex;align-items:flex-end;gap:4px;flex-wrap:wrap}.group{display:grid;gap:5px}.group label{font-weight:600}.group .controlgroup button{min-width:31px;padding:8px 9px;font-variant-numeric:tabular-nums}.group .controlgroup button.active{color:#101b1a;background:var(--tc);border-color:var(--tc)}.timing-summary{font-variant-numeric:tabular-nums;display:grid;gap:2px;text-align:right}.timing-summary strong{font-size:16px;color:var(--tc)}.timing-controls{border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 15px;background:#171c22}.timing-controls label{display:flex;gap:7px;align-items:center}.timing-controls input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}.step-len{max-width:64px}.tempo-display{font-variant-numeric:tabular-nums}.cell.selected{outline:2px solid #fff;outline-offset:-2px;z-index:1}.inspector{border-top:1px solid var(--line);padding:10px 15px;background:#202832;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.inspector .tools label{gap:4px}.cell.out{opacity:.23;cursor:not-allowed}.ghead.out{opacity:.35}.cell:hover:not(:disabled){filter:brightness(1.2)}
+.matrix-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px;margin-top:8px}.matrix-scroll .patternbar{display:flex;flex-direction:column;gap:5px;margin:0;min-width:610px}.pattern-row{display:grid;grid-template-columns:88px repeat(16,minmax(27px,1fr));gap:4px;align-items:stretch}.pattern-row .track{padding:5px 8px;min-height:33px;display:flex;gap:5px;align-items:center;justify-content:space-between}.pattern-row .track strong{font-size:15px}.pattern-row .track small{display:block;font-size:10px;white-space:nowrap}.pattern-row .pat{position:relative;padding:5px 0;height:34px;min-width:0;font-variant-numeric:tabular-nums}.pattern-row .pat.playing{outline:2px solid var(--tc);outline-offset:-3px}.pattern-row .pat.sel{background:var(--tc);color:#131b1e;border-color:var(--tc);font-weight:750}.pattern-row .pat.sel.playing{outline:2px solid #11191c}.pattern-row .pat.opaque{background:#493520;color:#ffc67b}.pattern-row .pat.opaque.sel{border-color:#ffc67b;outline:2px solid #ffc67b}.pattern-row .pat.playing::after{content:"";position:absolute;bottom:3px;left:calc(50% - 3px);width:6px;height:3px;border-radius:2px;background:var(--tc)}.pattern-row .pat.sel.playing::after{background:#10191a}.map-key{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:7px 0 3px}.map-key span{display:flex;align-items:center;gap:5px}.key-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;background:#303c45}.key-swatch.edit{background:var(--accent)}.key-swatch.play{border:2px solid var(--accent);background:transparent}.key-swatch.problem{background:#98733f}.observed{margin:7px 0 15px;font-size:12px;color:var(--muted)}.editorhead .tools button#activatePattern{white-space:normal}
+#midiImportDialog{width:min(640px,calc(100vw - 24px));max-width:640px;max-height:90vh;overflow:auto}.import-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.import-form label{display:flex;flex-direction:column;gap:5px;min-width:0}.import-form select{width:100%;min-width:0}.import-form .wide{grid-column:1/-1}.import-options{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}.import-options label{display:flex;align-items:center;gap:8px}.import-preview{white-space:pre-line;line-height:1.55;max-height:220px;overflow:auto;overflow-wrap:anywhere}.import-file{overflow-wrap:anywhere}.import-actions{position:sticky;bottom:-22px;background:var(--panel);padding:10px 0;border-top:1px solid var(--line)}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div><h1>SQ64 Studio</h1><div class="sub">Editor de patrones · v0.2.9</div><div class="sub">Desarrollado por Oliver Velazquez · <a style="color:inherit" href="mailto:lic.velazquezr1@gmail.com">lic.velazquezr1@gmail.com</a></div></div></div><span class="pill" id="connection">Sin conexión</span></header>
+<div class="app"><aside>
+<div class="section"><h3>Conexión MIDI USB</h3><button id="discover" class="primary">Detectar puertos MIDI</button><label>Entrada<select id="input"><option>Sin puerto</option></select></label><label>Salida<select id="output"><option>Sin puerto</option></select></label><button id="identify" disabled>Identificar SQ-64</button><div class="status" role="status" id="connectionStatus" style="min-height:0">Conecta el SQ-64 y detecta sus puertos.</div><details id="diagDetails"><summary>Diagnóstico MIDI</summary><textarea id="trace" readonly rows="6" style="width:100%;margin-top:8px;font:11px Consolas,monospace;resize:vertical;background:#10161c;color:#adcbc9;border:1px solid #344452;border-radius:5px;padding:7px" aria-label="Registro de comunicación MIDI"></textarea><button id="copyTrace" style="margin-top:6px">Copiar diagnóstico</button></details><div class="sub">Cierra KONTROL Editor y cualquier aplicación MIDI antes de conectar.</div></div>
+<div class="section"><h3>Leer del dispositivo</h3><div class="sub">Carga el proyecto que quieras leer desde el SQ-64.</div><button id="read" disabled>Leer proyecto activo</button></div>
+<div class="section"><h3>Enviar al dispositivo</h3><div class="sub">Destino: proyecto activo (buffer). Carga primero el banco deseado en el SQ-64.</div><button id="write" class="primary" disabled>Enviar al SQ-64</button><label style="flex-direction:row;align-items:center;gap:7px"><input type="checkbox" id="backupBefore"> Respaldar proyecto activo antes de enviar</label><button id="verify" disabled>Verificar buffer activo</button><div id="lastWrite" class="sub">No se ha enviado un proyecto en esta sesión.</div><div id="writeGuard" class="protected-note hidden" role="status"></div><button id="repair" class="danger hidden" disabled>Recuperar buffer activo</button><div class="sub">El envío reemplaza el proyecto activo. Para conservarlo, guarda manualmente desde el SQ-64; el software no selecciona ni confirma memorias permanentes. No cambies de proyecto antes de guardar.</div></div>
+<div class="section"><h3>Archivos de proyecto</h3><button id="newProject" class="primary">Nuevo proyecto vacío</button><button id="demo">Abrir proyecto de prueba</button><button id="importMidi">Importar MIDI (.mid)</button><input id="midiFile" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" class="hidden"><button id="load">Abrir archivo local</button><input id="file" type="file" accept=".json,.sq64studio" class="hidden"><button id="save">Guardar archivo local</button><div class="sub" id="source">Proyecto local</div></div>
+<div class="section"><h3>Actividad</h3><div class="meter"><div id="progress"></div></div><div class="status" role="status" id="status">Listo. Puedes crear secuencias sin conectar el dispositivo.</div><details><summary>Información de esta versión</summary>Los archivos locales contienen los datos binarios completos del proyecto y sus patrones. No son archivos de KONTROL Editor. La edición no se envía automáticamente.</details></div>
+</aside><main class="main">
+<div class="top"><div><label for="projectName">Proyecto</label><br><input class="name" id="projectName" maxlength="16"></div><div class="tools"><label class="tempo-display">Tempo de proyecto <input id="bpm" type="number" min="30" max="300" step=".1"> BPM</label><button id="tap">Tap</button><span class="pill" id="editState">Sin cambios</span></div></div>
+<div class="tools" style="justify-content:space-between"><h3>Mapa del proyecto</h3><span class="muted" id="patternCount"></span></div><div class="matrix-scroll"><div id="patterns" class="patternbar"></div></div><div class="map-key"><span><i class="key-swatch"></i> Incluido</span><span><i class="key-swatch edit"></i> En edición</span><span><i class="key-swatch play"></i> Activo previsto</span><span><i class="key-swatch problem"></i> Protegido</span></div><div id="observed" class="observed" role="status">Hardware: sin lectura de comprobación.</div>
+<section class="editor" id="editor"><div class="editorhead"><div><h2 id="patternTitle">Piano roll</h2><div class="muted" id="patternHint"></div></div><div class="tools"><button id="preListen" title="Escuchar solo el patrón seleccionado por los altavoces de la computadora, sin MIDI" aria-pressed="false">▶ Preescuchar</button><button id="activatePattern">Preparar para reproducción</button><button id="newPattern">Crear patrón</button><button id="clearPattern" class="danger">Vaciar notas</button><button id="undo">Deshacer</button></div></div>
+<div id="editorBody">
+<div class="timing-strip"><div class="group"><label>Longitud · pasos por patrón</label><div class="controlgroup" id="lengths"></div></div><div class="group"><label>División · figura por paso</label><div class="controlgroup" id="divisions"></div></div><div class="timing-summary"><span class="muted" id="stepDuration"></span><strong id="patternDuration"></strong></div></div>
+<div class="timing-controls"><label><input id="triplet" type="checkbox"> Tresillos</label><label>Dirección <select id="direction"><option value="0">Adelante</option><option value="1">Reversa</option><option value="2">Rebote</option><option value="3">Estocástico</option><option value="4">Aleatorio</option></select></label><label><input id="polyRhythm" type="checkbox"> Polirritmia</label><label>Desfase swing de pista <input id="swing" type="number" min="-75" max="75" title="Valor firmado del protocolo. 0 usa swing global."></label><span class="muted" id="timingCaution"></span></div>
+<div class="editorhead"><div class="tools"><label>Nombre <input id="patternName" maxlength="16" style="width:145px"></label><label>Pasos exactos <input id="length" class="step-len" type="number" min="1" max="64"></label><label id="modeLabel">Modo <select id="mode"><option value="0">Mono</option><option value="1">Acorde</option><option value="2">Arpegio</option></select></label></div><div class="tools" id="pages"></div></div>
+<div class="gridwrap" id="gridscroll"><div class="pgrid" id="grid" role="grid"></div></div><div class="editorfoot"><div class="tools" id="octaveControls"><button id="octDown">− Octava</button><button id="octUp">+ Octava</button><span class="muted" id="range"></span></div><div class="tools"><label>Velocidad nueva <input type="number" id="vel" min="1" max="127" value="100"></label><label>Gate nuevo % <input type="number" id="gate" min="1" max="100" value="75"></label></div></div><div class="inspector" id="inspector"><strong id="eventTitle">Inspector de eventos</strong><span class="muted" id="eventHint">Clic derecho o Mayús + clic en una nota o golpe activo para editarlo.</span><div class="tools hidden" id="eventControls"><label>Velocidad / mod. <input id="evVel" type="number" min=".5" max="127" step=".5"></label><label>Gate % <input id="evGate" type="number" min="0" max="100"></label><button id="applyEvent">Aplicar</button><span class="muted" id="eventWarning"></span></div></div></div>
+<div id="empty" class="empty hidden"><h3>Este patrón está vacío</h3><p class="muted">Créalo para dibujar notas o golpes.</p><button id="make" class="primary">Crear patrón</button></div><div id="opaque" class="empty hidden"><h3>Patrón protegido · solo lectura</h3><p id="opaqueInfo" class="muted"></p><p class="protected-note" id="opaqueNotice">La estructura de este bloque aún no está confirmada. Se conserva intacto en el archivo JSON del proyecto, sin sustituir la cabecera ni interpretar sus notas.</p><button id="saveOpaque" class="primary">Guardar proyecto con bloque original</button><button id="resolveOpaque" class="danger">Retirar bloque de copia local</button></div></section>
+<p class="notice">Clic para añadir o quitar notas. Mayús + clic o clic derecho para modificar un evento activo sin borrarlo. Los pasos atenuados están fuera de la longitud del patrón. La duración mostrada es nominal, sin swing, ties ni reloj externo.</p>
+<footer>SQ64 Studio 0.2.9 · Prototipo independiente · Sin dependencia de KONTROL Editor</footer>
+</main></div>
+<dialog id="confirm"><h2 id="confirmTitle"></h2><p id="confirmText" style="margin-top:10px;line-height:1.55"></p><div class="dialogbuttons"><button id="cancelConfirm">Cancelar</button><button id="okConfirm" class="danger">Continuar</button></div></dialog>
+<dialog id="midiImportDialog"><h2>Importar archivo MIDI</h2><p id="midiFileInfo" class="muted import-file"></p><div class="import-form">
+<label class="wide">Pista y canal de origen<select id="midiSource"></select></label>
+<label>Pista SQ-64<select id="midiTarget"><option value="0">A · melódica</option><option value="1">B · melódica</option><option value="2">C · melódica</option><option value="3">D · percusión</option></select></label>
+<label>Patrón de inicio<select id="midiStart"></select></label>
+<label>Cuantización<select id="midiDivision"><option value="8">1/8 · corchea</option><option value="16" selected>1/16 · semicorchea</option><option value="32">1/32 · fusa</option><option value="4">1/4 · experimental</option></select></label>
+<label>Máx. pasos por patrón<select id="midiChunk"><option value="16">16</option><option value="32">32</option><option value="64" selected>64</option></select></label>
+</div><div class="import-options"><label><input type="checkbox" id="midiTempo" checked> Usar tempo inicial del MIDI</label><label><input type="checkbox" id="midiChain" checked> Preparar cadena de la pista de destino</label><label><input type="checkbox" id="midiTrim"> Recortar si no cabe en los patrones disponibles</label></div>
+<div class="status import-preview" id="midiPreview" role="status"></div>
+<div class="dialogbuttons import-actions"><button id="midiCancel">Cancelar</button><button id="midiApply" class="primary" disabled>Importar a copia local</button></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), MIDI_LENGTH={0x41:512,0x48:3104,0x49:6176};
+const codec={
+ pack(raw){let out=[];for(let i=0;i<raw.length;i+=7){const n=Math.min(7,raw.length-i);let msb=0;for(let j=0;j<n;j++)msb|=(raw[i+j]>>7)<<j;out.push(msb);for(let j=0;j<n;j++)out.push(raw[i+j]&127)}return out},
+ unpack(seven,size){if(seven.length!==size+Math.ceil(size/7)||seven.some(x=>x>127))throw Error('Longitud o contenido SysEx incorrectos');let out=new Uint8Array(size),p=0;for(let i=0;i<size;i+=7){let msb=seven[p++];for(let j=0;j<Math.min(7,size-i);j++)out[i+j]=seven[p++]|(((msb>>j)&1)<<7)}return out},
+ msg(g,fn,...payload){return [0xf0,0x42,0x30|g,0,1,0x60,fn,...payload.flat(),0xf7]},
+ tag(raw){return String.fromCharCode(...raw.slice(0,4))},
+ name(raw){return String.fromCharCode(...raw.slice(4,20)).replace(/\x00.*$/,'').trimEnd()},
+ setName(raw,name){let safe=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7e]/g,'?').slice(0,16);raw.fill(32,4,20);for(let i=0;i<safe.length;i++)raw[4+i]=safe.charCodeAt(i)},
+ setTag(raw,tag,offset=0){for(let i=0;i<4;i++)raw[offset+i]=tag.charCodeAt(i)},
+ validate(raw,len,tag){if(!(raw instanceof Uint8Array)||raw.length!==len||this.tag(raw)!==tag)throw Error('Bloque '+tag+' no válido: recibido '+JSON.stringify(this.tag(raw))+' ('+hex(Array.from(raw.slice(0,16)))+'), '+raw.length+' bytes; esperados '+len);return raw}
+};
+const key=(t,p)=>t+':'+p;
+// Los bloques de tamaño correcto que no cumplen el formato documentado
+// se conservan para respaldo. Nunca se interpretan como notas ni se envían.
+function isOpaque(t,raw){return Number.isInteger(t)&&t>=0&&t<=3&&raw instanceof Uint8Array&&raw.length===(t===3?6176:3104)&&(codec.tag(raw)!==(t===3?'PATR':'PATT')||raw[20]<1||raw[20]>64)}
+function validatePattern(t,raw,{allowOpaque=false}={}){
+ if(allowOpaque&&isOpaque(t,raw))return raw;
+ codec.validate(raw,t===3?6176:3104,t===3?'PATR':'PATT');
+ if(raw[20]<1||raw[20]>64)throw Error('Longitud de patrón inválida: '+raw[20]);
+ return raw;
+}
+function opaqueKeys(p){return [...p.patterns].filter(([k,v])=>isOpaque(+k[0],v)).map(([k])=>k)}
+// La captura real contiene 460 bytes de una secuencia repetida y una cola
+// de 2624 bytes FF. Solo este caso exacto admite recuperación por omisión.
+function corruptionFingerprint(t,raw){
+ if(t>=3||!isOpaque(t,raw)||raw[0]!==0x4b||raw[1]!==0||raw[2]!==0x13||raw[3]!==0||codec.name(raw)!=='Init Pattern')return false;
+ if(raw.slice(16,20).some(n=>n!==0))return false;
+ const repeat=[0x13,0,0xff,0,0x4b,0];
+ for(let i=20;i<480;i++)if(raw[i]!==repeat[(i-20)%6])return false;
+ return raw.slice(480).every(n=>n===0xff);
+}
+function recoverableKey(p){
+ const keys=opaqueKeys(p);
+ return keys.length===1&&corruptionFingerprint(+keys[0][0],p.patterns.get(keys[0]))?keys[0]:null;
+}
+function exactBytes(a,b){return a.length===b.length&&a.every((v,i)=>v===b[i])}
+function sameProjectExact(a,b){return exactBytes(a.header,b.header)&&a.patterns.size===b.patterns.size&&[...a.patterns].every(([k,v])=>b.patterns.has(k)&&exactBytes(v,b.patterns.get(k)))}
+function referencedPattern(p,t,pat){const count=p.header[24+t];return p.header[196+t*16]===pat||count<1||count>16||Array.from(p.header.slice(64+t*16,64+t*16+count)).includes(pat)}
+function resolveLocalBlock(p,t,pat){
+ const k=key(t,pat),raw=p.patterns.get(k);
+ if(!isOpaque(t,raw))throw Error('El patrón seleccionado no está protegido.');
+ const result=clone(p),replaced=referencedPattern(p,t,pat);
+ if(replaced)result.patterns.set(k,newPattern(t,pat));else result.patterns.delete(k);
+ syncMask(result);return {result,replaced};
+}
+function recoveryPlan(p){
+ const k=recoverableKey(p);
+ if(p.origin!=='device'||!k)throw Error('No hay un único bloque con la corrupción conocida. No se enviarán datos.');
+ const [t,pat]=k.split(':').map(Number), count=p.header[24+t];
+ if(p.header[196+t*16]===pat)throw Error('El patrón dañado está activo. Selecciona un patrón sano en el SQ-64 y vuelve a leer.');
+ if(count<1||count>16||Array.from(p.header.slice(64+t*16,64+t*16+count)).includes(pat))throw Error('El patrón dañado está en la cadena de reproducción o la cadena no es válida. Retíralo desde el hardware y vuelve a leer.');
+ const repaired=clone(p);repaired.patterns.delete(k);syncMask(repaired);assertWritable(repaired);
+ return {k,repaired};
+}
+function describeKeys(keys){return keys.map(k=>'Pista '+['A','B','C','D'][+k[0]]+' · patrón '+(Number(k.split(':')[1])+1)).join(', ')}
+function assertWritable(p){
+ const keys=opaqueKeys(p);
+ if(keys.length)throw Error('Escritura bloqueada: '+describeKeys(keys)+' contiene(n) bloques sin estructura confirmada. Guarda el JSON para revisión. No se enviará ningún proyecto.');
+ codec.validate(p.header,512,'PROJ');
+ for(const [k,v] of p.patterns){if(!/^[0-3]:(?:[0-9]|1[0-5])$/.test(k))throw Error('Índice de patrón no válido');validatePattern(+k[0],v)}
+}
+function selectedOpaque(){return isOpaque(track,project.patterns.get(key(track,pattern)))}
+
+// Documented pattern bitfields. PT3 lists code 3 as 1/2; owner's manual calls it
+// 1/4. Treat code 3 as unverified rather than silently guessing on hardware.
+const tim={
+ divisions:[32,16,8,4],
+ flagOffset(t){return t===3?24:28},
+ muteOffset(t){return t===3?25:29},
+ read(a,t){const b=a[this.flagOffset(t)];return {speed:(b>>5)&3,triplet:!!(b&128),direction:b&31,poly:!!(a[this.muteOffset(t)]&2),length:a[20]}},
+ set(a,t,patch){let o=this.flagOffset(t);
+  if('speed' in patch){if(!Number.isInteger(patch.speed)||patch.speed<0||patch.speed>3)throw Error('División inválida');a[o]=(a[o]&159)|(patch.speed<<5)}
+  if('triplet' in patch)a[o]=(a[o]&127)|(patch.triplet?128:0);
+  if('direction' in patch){if(!Number.isInteger(patch.direction)||patch.direction<0||patch.direction>4)throw Error('Dirección inválida');a[o]=(a[o]&224)|patch.direction}
+  if('poly' in patch){let m=this.muteOffset(t);a[m]=(a[m]&253)|(patch.poly?2:0)}
+  if('length' in patch){if(!Number.isInteger(patch.length)||patch.length<1||patch.length>64)throw Error('Longitud inválida');a[20]=patch.length}
+ },
+ bpm(h){return ((h[21]<<8)|h[20])/10},
+ setBpm(h,v){let bpm=Math.round(Math.max(30,Math.min(300,Number(v)||120))*10);h[20]=bpm&255;h[21]=bpm>>8},
+ seconds(a,t,bpm){let f=this.read(a,t),step=60/bpm*4/this.divisions[f.speed]*(f.triplet?2/3:1);return {step,pattern:step*f.length,bars:f.length*step/(240/bpm)}},
+ swing(h,t){let v=h[192+t*16+10];return v>127?v-256:v},
+ setSwing(h,t,v){h[192+t*16+10]=(Math.max(-75,Math.min(75,Math.round(Number(v)||0)))+256)%256}
+};
+const mask=(header,t,p)=>Boolean(header[40+t*2+(p>>3)]&(1<<(p&7)));
+const syncMask=(proj)=>{proj.header.fill(0,40,48);for(const k of proj.patterns.keys()){let [t,p]=k.split(':').map(Number);proj.header[40+t*2+(p>>3)]|=1<<(p&7)}};
+function newPattern(t,p){let a=new Uint8Array(t===3?6176:3104);codec.setTag(a,t===3?'PATR':'PATT');codec.setName(a,'Pattern '+(p+1));a[20]=16;if(t===3){a[21]=0x60;a[24]=0x20;for(let i=0;i<16*64;i++){let o=32+6*i;a[o]=200;a[o+2]=75;a[o+3]=0x40;a[o+4]=9}}else{a[23]=1;a[26]=0x60;a[28]=0x20;for(let i=0;i<64;i++){let o=32+i*48;a[o+40]=19}}return a}
+function setNote(a,step,n,vel=100,gate=75){let o=32+step*48;for(let i=0;i<8;i++){let q=o+i*5;if((a[q+4]&16)&&a[q]===n){a.fill(0,q,q+5);if(!Array.from({length:8},(_,j)=>a[o+j*5+4]&16).some(Boolean))a[o+47]&=254;return 'removed'}}for(let i=0;i<8;i++){let q=o+i*5;if(!(a[q+4]&16)){a.set([n,Math.round(vel*2),0,gate,0x1d],q);a[o+47]|=1;return 'added'}}throw Error('Máximo de 8 notas por paso')}
+function getNote(a,s,n){let o=32+s*48;for(let i=0;i<8;i++){let q=o+i*5;if((a[q+4]&16)&&a[q]===n)return ((a[q+4]&8)&&(a[q+4]&4)&&(a[o+47]&1))?1:2}return 0}
+function setDrum(a,sub,s,vel,gate){let o=32+384*sub+6*s;if(a[o+3]&128)a[o+3]&=127;else{a[o]=vel*2;a[o+2]=gate;a[o+3]|=128}}
+function clone(proj){return {header:proj.header.slice(),patterns:new Map([...proj.patterns].map(([k,v])=>[k,v.slice()])),origin:proj.origin}}
+function demo(){const h=new Uint8Array(512);codec.setTag(h,'PROJ');codec.setName(h,'Proyecto demo');h[20]=0xb0;h[21]=4;for(let t=0;t<4;t++){h[24+t]=1;codec.setTag(h,'TRCK',192+t*16)}for(let t=0;t<16;t++)codec.setTag(h,'TRKS',256+t*16);const proj={header:h,patterns:new Map(),origin:'demo'};for(let t=0;t<4;t++)proj.patterns.set(key(t,0),newPattern(t,0));const a=proj.patterns.get('0:0');[48,48,55,48,51,48,55,58].forEach((n,i)=>setNote(a,i*2,n,100,75));const b=proj.patterns.get('1:0');[60,63,67,70,67,63,58,55].forEach((n,i)=>setNote(b,i*2+1,n,90,55));const d=proj.patterns.get('3:0');for(let s=0;s<16;s++){if(s%4===0)setDrum(d,0,s,110,75);if(s%8===4)setDrum(d,1,s,105,75);if(s%2===0)setDrum(d,2,s,75,45)}syncMask(proj);return proj}
+function newProject(){const p=demo();p.origin='local';codec.setName(p.header,'Nuevo proyecto');for(let t=0;t<4;t++)p.patterns.set(key(t,0),newPattern(t,0));syncMask(p);return p}
+// Standard MIDI File (SMF) import, local only. Formats 0/1 with PPQ.
+function parseMidiFile(raw){
+ if(!(raw instanceof Uint8Array)||raw.length<14||raw.length>8*1024*1024)throw Error('Archivo MIDI vacío, inválido o mayor de 8 MB.');
+ const ascii=(p,n)=>String.fromCharCode(...raw.slice(p,p+n)),u16=p=>raw[p]*256+raw[p+1],u32=p=>raw[p]*16777216+raw[p+1]*65536+raw[p+2]*256+raw[p+3];
+ if(ascii(0,4)!=='MThd')throw Error('No es un archivo MIDI estándar (.mid/.midi).');
+ const hlen=u32(4);if(hlen<6||8+hlen>raw.length)throw Error('Cabecera MIDI truncada.');
+ const format=u16(8),nTracks=u16(10),ppq=u16(12);
+ if(format>1||!nTracks||(format===0&&nTracks!==1))throw Error('Solo se admiten archivos MIDI tipo 0 y 1.');
+ if(!ppq||(ppq&0x8000))throw Error('El archivo utiliza tiempo SMPTE; se necesita un MIDI con resolución PPQ.');
+ let p=8+hlen,tracks=[],tempos=[],events=0,unclosed=0,unmatchedOffs=0;
+ while(tracks.length<nTracks){
+  if(p+8>raw.length)throw Error('Archivo MIDI truncado: faltan pistas.');
+  const kind=ascii(p,4),len=u32(p+4);p+=8;const limit=p+len;if(limit>raw.length)throw Error('Pista MIDI truncada.');
+  if(kind!=='MTrk'){p=limit;continue}
+  const index=tracks.length,track={index,name:'Pista MIDI '+(index+1),notes:[],end:0};
+  let tick=0,running=0;const active=new Map();
+  function read(){if(p>=limit)throw Error('Evento MIDI truncado.');return raw[p++]}
+  function vlq(){let v=0;for(let i=0;i<4;i++){const b=read();v=v*128+(b&127);if(!(b&128))return v}throw Error('Longitud MIDI VLQ inválida.')}
+  function noteOff(ch,n){const k=ch+':'+n,q=active.get(k);if(!q||!q.items.length||q.head===q.items.length){unmatchedOffs++;return}const start=q.items[q.head++];start.end=Math.max(start.start,tick);track.notes.push(start);if(q.head===q.items.length)active.delete(k)}
+  while(p<limit){
+   if(++events>400000)throw Error('El MIDI contiene demasiados eventos para el importador local.');
+   tick+=vlq();if(!Number.isSafeInteger(tick))throw Error('Posición MIDI inválida.');
+   let status=read(),first=null;
+   if(status<128){if(!running)throw Error('Running status MIDI inválido.');first=status;status=running}
+   if(status>=0x80&&status<0xf0){
+    running=status;const type=status&0xf0,ch=status&15,a=first===null?read():first,b=(type===0xc0||type===0xd0)?0:read();
+    if(a>127||b>127)throw Error('Dato MIDI inválido.');
+    if(type===0x90&&b>0){const k=ch+':'+a;let q=active.get(k);if(!q){q={items:[],head:0};active.set(k,q)}q.items.push({channel:ch,note:a,velocity:b,start:tick,end:tick})}
+    else if(type===0x80||(type===0x90&&b===0))noteOff(ch,a);
+   }else if(status===0xff){
+    running=0;const type=read(),n=vlq();if(p+n>limit)throw Error('Metaevento MIDI truncado.');
+    if(type===3&&n){track.name=ascii(p,Math.min(n,80)).replace(/[\x00-\x1f\x7f]/g,' ').trim()||track.name}
+    if(type===0x51&&n===3){const us=raw[p]*65536+raw[p+1]*256+raw[p+2];if(us)tempos.push({tick,us,track:index})}
+    p+=n;if(type===0x2f)break;
+   }else if(status===0xf0||status===0xf7){running=0;const n=vlq();if(p+n>limit)throw Error('SysEx truncado dentro del archivo MIDI.');p+=n}
+   else throw Error('Evento de sistema MIDI no compatible.');
+  }
+  for(const q of active.values())for(let j=q.head;j<q.items.length;j++){const n=q.items[j];n.end=Math.max(n.start+ppq/4,tick);track.notes.push(n);unclosed++}
+  track.end=tick;track.notes.sort((a,b)=>a.start-b.start||a.note-b.note);tracks.push(track);p=limit;
+ }
+ tempos.sort((a,b)=>a.tick-b.tick||a.track-b.track);
+ const atZero=tempos.filter(e=>e.tick===0),initial=atZero.length?atZero[atZero.length-1].us:500000;
+ const sources=[];for(const tr of tracks){const byChannel=new Map();for(const n of tr.notes){if(!byChannel.has(n.channel))byChannel.set(n.channel,[]);byChannel.get(n.channel).push(n)}for(const [channel,notes] of [...byChannel].sort((a,b)=>a[0]-b[0]))sources.push({track:tr.index,name:tr.name,channel,notes,end:tr.end})}
+ if(!sources.length)throw Error('El archivo MIDI no contiene notas.');
+ return {format,ppq,tracks,sources,tempo:60000000/initial,tempoChanges:tempos.filter(e=>e.us!==initial||e.tick>0&&e.us!==initial).length,unclosed,unmatchedOffs};
+}
+function midiImportPlan(base,midi,config){
+ const {sourceIndex,target,start,division,chunkSize,trim,useTempo,makeChain}=config;
+ if(!Number.isInteger(sourceIndex)||!midi.sources[sourceIndex]||!Number.isInteger(target)||target<0||target>3||!Number.isInteger(start)||start<0||start>15||![4,8,16,32].includes(division)||![16,32,64].includes(chunkSize))throw Error('Selecciona las opciones de importación.');
+ const source=midi.sources[sourceIndex],stepTicks=midi.ppq*4/division,capacity=(16-start)*chunkSize;
+ let length=Math.max(1,Math.ceil(source.end/stepTicks));for(const n of source.notes)length=Math.max(length,Math.round(n.start/stepTicks)+1,Math.ceil(n.end/stepTicks));
+ if(length>capacity&&!trim)throw Error('La secuencia necesita '+length+' pasos y desde '+address(target,start)+' caben '+capacity+'. Elige más espacio, otra división o activa el recorte.');
+ const total=Math.min(length,capacity),count=Math.ceil(total/chunkSize),result=clone(base),groups=new Map(),used=[],overwritten=[];
+ let clipped=0,lost=0,merged=0,polyDropped=0,drumDropped=0,quantized=0,placed=0;
+ const pitches=[...new Set(source.notes.map(n=>n.note))].sort((a,b)=>a-b),drumMap=target===3?new Map(pitches.slice(0,16).map((n,i)=>[n,i])):null;
+ for(let i=0;i<count;i++){
+  const k=key(target,start+i);
+  if(isOpaque(target,base.patterns.get(k)))throw Error(address(target,start+i)+' está protegido. Resuelve ese bloque en el mapa antes de importarlo.');
+  if(base.patterns.has(k))overwritten.push(k);
+  const raw=newPattern(target,start+i);tim.set(raw,target,{length:Math.min(chunkSize,total-i*chunkSize),speed:[32,16,8,4].indexOf(division)});
+  codec.setName(raw,source.name.slice(0,11)+' '+String(start+i+1).padStart(2,'0'));result.patterns.set(k,raw);used.push(k);
+ }
+ for(const n of source.notes){
+  const step=Math.round(n.start/stepTicks);if(step>=total){lost++;continue}
+  if(drumMap&&!drumMap.has(n.note)){drumDropped++;continue}
+  const gate=Math.max(1,Math.min(100,Math.round((n.end-n.start)/stepTicks*100)));
+  if(n.end-n.start>stepTicks)clipped++;if(Math.abs(n.start-step*stepTicks)>0.001)quantized++;
+  if(!groups.has(step))groups.set(step,new Map());const row=groups.get(step),pitch=n.note;
+  if(row.has(pitch)){merged++;const old=row.get(pitch);old.velocity=Math.max(old.velocity,n.velocity);old.gate=Math.max(old.gate,gate)}
+  else row.set(pitch,{note:pitch,velocity:n.velocity,gate});
+ }
+ for(const [step,row] of groups){
+  const a=result.patterns.get(key(target,start+Math.floor(step/chunkSize))),s=step%chunkSize;
+  const notes=[...row.values()].sort((a,b)=>b.velocity-a.velocity||a.note-b.note);
+  if(target!==3&&notes.length>8)polyDropped+=notes.length-8;
+  for(const n of target===3?notes:notes.slice(0,8)){
+   if(target===3)setDrum(a,drumMap.get(n.note),s,n.velocity,n.gate);else setNote(a,s,n.note,n.velocity,n.gate);placed++;
+  }
+ }
+ if(!placed)throw Error('No quedan notas para importar con estas opciones.');
+ if(makeChain){result.header[196+16*target]=start;result.header[24+target]=count;for(let j=0;j<count;j++)result.header[64+16*target+j]=start+j}
+ if(useTempo)tim.setBpm(result.header,midi.tempo);
+ syncMask(result);
+ return {result,used,overwritten,total,length,placed,lost,clipped,merged,polyDropped,drumDropped,quantized,drumMap,source,config,tempo:tim.bpm(result.header)};
+}
+function importPreviewText(plan,midi){
+ const label=ks=>ks.map(k=>address(+k[0],Number(k.split(':')[1]))).join(', ');
+ let lines=['Destino: '+label(plan.used)+' · '+plan.placed+' eventos · '+plan.total+' pasos · '+plan.tempo.toFixed(1)+' BPM.'];
+ if(plan.overwritten.length)lines.push('Se reemplazarán en la copia local: '+label(plan.overwritten)+'.');
+ if(plan.config.makeChain)lines.push('La cadena de '+names[plan.config.target]+' se sustituirá por '+label(plan.used)+'. Las otras pistas conservan su cadena.');
+ if(plan.quantized)lines.push(plan.quantized+' notas ajustadas a la cuadrícula.');
+ if(plan.clipped)lines.push(plan.clipped+' notas largas limitadas a un paso (sin ties).');
+ if(plan.merged)lines.push(plan.merged+' eventos duplicados en el mismo paso y nota se combinarán.');
+ if(plan.polyDropped)lines.push(plan.polyDropped+' notas omitidas por el límite de ocho notas por paso.');
+ if(plan.lost||plan.length>plan.total)lines.push('Recorte: '+plan.lost+' notas fuera del espacio disponible; '+plan.length+' pasos originales.');
+ if(plan.drumDropped)lines.push(plan.drumDropped+' golpes omitidos por el límite de 16 subpistas.');
+ if(plan.drumMap)lines.push('Mapa de notas MIDI a salidas: '+[...plan.drumMap].map(([n,d])=>n+' → D'+(d+1)).join(' · ')+'. Comprueba tus asignaciones MIDI/CV.');
+ if(midi.tempoChanges)lines.push('El archivo tiene cambios de tempo; se utiliza solo el BPM inicial o el actual del proyecto.');
+ if(midi.tempo<30||midi.tempo>300)lines.push('Tempo original fuera de 30–300 BPM; se limita si lo importas.');
+ if(midi.unclosed)lines.push('Archivo: '+midi.unclosed+' notas sin cierre estimadas.');
+ if(plan.config.division===4)lines.push('1/4 experimental: código de hardware pendiente de confirmar.');
+ lines.push('No se transmite nada al SQ-64. Puedes deshacer la importación. CC, programa, pitch bend y automatizaciones no se importan.');
+ return lines.join('\n');
+}
+
+function b64(a){let str='';for(let k=0;k<a.length;k+=8192)str+=String.fromCharCode(...a.slice(k,k+8192));return btoa(str)}
+function from64(s){if(typeof s!=='string'||s.length>10000)throw Error('Bloque de archivo no válido');return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function serialize(p){syncMask(p);return JSON.stringify({format:'sq64studio-v1',origin:p.origin,header:b64(p.header),patterns:Object.fromEntries([...p.patterns].map(([k,v])=>[k,b64(v)]))},null,2)}
+function deserialize(text){const d=JSON.parse(text);if(d.format!=='sq64studio-v1'||!d.patterns||typeof d.patterns!=='object')throw Error('Formato de archivo no compatible');let p={header:codec.validate(from64(d.header),512,'PROJ'),patterns:new Map(),origin:d.origin==='device'?'device':d.origin==='demo'?'demo':'local'};for(let [k,v] of Object.entries(d.patterns)){if(!/^[0-3]:(?:[0-9]|1[0-5])$/.test(k))throw Error('Índice inválido');let t=+k[0],a=validatePattern(t,from64(v),{allowOpaque:true});p.patterns.set(k,a)}syncMask(p);return p}
+let project=newProject(),track=0,pattern=0,page=0,low=48,dirty=false,history=[],busy=false,midi=null,input=null,output=null,channel=null,waiter=null,selected=null,taps=[],traceLines=[],lastTransfer=null,hardwareObserved=null,midiImport=null,midiPlan=null;
+const names=['A','B','C','D'], colors=['#76d9c4','#e6b676','#b4a2e9','#e58d97'], labels=['Melodía','Melodía','Melodía','Percusión'], pitches=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+// Local audition only: no MIDI, no changes to the project or its playback chain.
+let previewState=null;
+function previewPlan(a,t,bpm){
+ if(!a||a.length!==(t===3?6176:3104)||isOpaque(t,a))throw Error('Selecciona un patrón válido para preescuchar.');
+ const timing=tim.seconds(a,t,Number.isFinite(bpm)&&bpm>=30&&bpm<=300?bpm:120),events=[];
+ for(let s=0;s<a[20];s++){
+  if(t===3){
+   for(let sub=0;sub<16;sub++){let q=32+384*sub+6*s;if((a[q+3]&128)&&a[q]&&a[q+2])events.push({step:s,note:sub,velocity:a[q]/254,gate:Math.min(100,a[q+2])/100})}
+  }else{
+   let o=32+s*48;if(!(a[o+47]&1))continue;
+   for(let i=0;i<8;i++){let q=o+i*5;if((a[q+4]&28)===28&&a[q]<=127&&a[q+1]&&a[q+3])events.push({step:s,note:a[q],velocity:a[q+1]/254,gate:Math.min(100,a[q+3])/100})}
+  }
+ }
+ return {step:timing.step,duration:timing.pattern,events,drum:t===3};
+}
+function previewControls(){
+ const b=$('preListen');b.textContent=previewState?'■ Detener':'▶ Preescuchar';
+ b.disabled=busy||(!previewState&&(selectedOpaque()||!project.patterns.has(key(track,pattern))));
+ b.setAttribute('aria-pressed',String(!!previewState));
+}
+function stopPreview(){
+ const p=previewState;previewState=null;
+ if(p){clearTimeout(p.timer);if(p.master)try{p.master.disconnect()}catch(_){}
+  for(let osc of p.oscillators)try{osc.stop()}catch(_){}
+  try{p.context.close().catch(()=>{})}catch(_){}
+ }
+ previewControls();
+}
+async function togglePreview(){
+ if(previewState){stopPreview();return}
+ if(busy)return;
+ let p=null;
+ try{
+  const plan=previewPlan(project.patterns.get(key(track,pattern)),track,tim.bpm(project.header));
+  if(!plan.events.length){status('El patrón '+address(track,pattern)+' no tiene notas activas para preescuchar.');return}
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio)throw Error('Este navegador no permite audio local. Prueba Edge o Chrome.');
+  const context=new Audio();
+  p={context,oscillators:[],timer:null,master:null};previewState=p;previewControls();
+  await context.resume();if(previewState!==p)return;
+  const master=p.master=context.createGain();master.gain.value=0.7;master.connect(context.destination);
+  const start=context.currentTime+0.05;
+  for(const e of plan.events){
+   const at=start+e.step*plan.step,osc=context.createOscillator(),gain=context.createGain();
+   p.oscillators.push(osc);osc.connect(gain);gain.connect(master);
+   let duration=Math.max(0.006,e.gate*plan.step),peak=0.045*e.velocity;
+   if(plan.drum){
+    // Generic percussion tones, not samples or sounds from connected gear.
+    osc.type=e.note===0?'sine':e.note%2?'triangle':'square';
+    const frequency=e.note===0?115:180+78*e.note;
+    osc.frequency.setValueAtTime(frequency,at);
+    duration=Math.min(duration,e.note===0?0.16:0.09);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(30,frequency*(e.note===0?0.35:0.78)),at+duration);
+   }else{
+    osc.type='triangle';osc.frequency.value=440*Math.pow(2,(e.note-69)/12);
+   }
+   const attack=Math.min(0.005,duration/3),release=Math.min(0.012,duration/3);
+   gain.gain.setValueAtTime(0,at);
+   gain.gain.linearRampToValueAtTime(peak,at+attack);
+   if(!plan.drum)gain.gain.setValueAtTime(peak,at+duration-release);
+   gain.gain.linearRampToValueAtTime(0,at+duration);
+   osc.start(at);osc.stop(at+duration+0.001);
+  }
+  p.timer=setTimeout(()=>{if(previewState===p)stopPreview()},(plan.duration+0.1)*1000);
+ }catch(e){
+  if(p&&previewState!==p)return;
+  if(p)stopPreview();
+  status('No se pudo preescuchar: '+e.message,true);
+ }
+}
+
+function noteName(i){return pitches[i%12]+(Math.floor(i/12)-1)}
+function status(s,err=false,pct=null){$('status').textContent=s;$('status').classList.toggle('err',err);if(pct!==null)$('progress').style.width=pct+'%'}
+function buttons(){for(let id of ['discover','identify','read','write','verify','backupBefore','newProject','demo','load','importMidi','save','saveOpaque','resolveOpaque','repair','newPattern','clearPattern','undo','make','projectName','bpm','input','output','patternName','length','mode','vel','gate','octDown','octUp','tap','triplet','direction','polyRhythm','swing','evVel','evGate','applyEvent'])$(id).disabled=busy; // protocol transactions own all editing
+ $('identify').disabled=busy||!midi||!$('input').value||!$('output').value;$('read').disabled=busy||channel===null;$('write').disabled=busy||channel===null||opaqueKeys(project).length>0;$('verify').disabled=busy||channel===null||!lastTransfer;$('resolveOpaque').disabled=busy||!selectedOpaque();$('repair').disabled=busy||channel===null||project.origin!=='device'||!recoverableKey(project);$('activatePattern').disabled=busy||selectedOpaque()||!project.patterns.has(key(track,pattern));$('undo').disabled=busy||!history.length;$('newPattern').disabled=busy||project.patterns.has(key(track,pattern));$('clearPattern').disabled=busy||selectedOpaque()||!project.patterns.has(key(track,pattern));
+ previewControls();
+ if(selectedOpaque())for(const id of ['projectName','bpm','tap','patternName','length','mode','vel','gate','octDown','octUp','triplet','direction','polyRhythm','swing','evVel','evGate','applyEvent'])$(id).disabled=true;
+}
+function address(t,p){return names[t]+(Number.isInteger(p)&&p>=0&&p<16?String(p+1).padStart(2,'0'):'??')}
+function activeList(p){return names.map((_,t)=>address(t,p.header[196+t*16])).join(' · ')}
+function chainList(p,t){const count=p.header[24+t];return count>=1&&count<=16?Array.from(p.header.slice(64+16*t,64+16*t+count),n=>address(t,n)).join(' → '):'no válida'}
+function preparePlayback(p,t,pat){
+ const a=p.patterns.get(key(t,pat));if(!a||isOpaque(t,a))throw Error('Crea o recupera este patrón antes de prepararlo.');
+ p.header[196+t*16]=pat; p.header[24+t]=1; p.header[64+t*16]=pat;
+}
+function manifest(p){return names.map((_,t)=>{const included=[...p.patterns.keys()].filter(k=>+k[0]===t).map(k=>Number(k.split(':')[1])).sort((a,b)=>a-b).map(n=>address(t,n));return names[t]+': '+(included.join(', ')||'vacía')}).join(' | ')}
+function patternReport(expected,actual){
+ const matching=[],missing=[],changed=[],extra=[],active=[],chains=[];
+ for(const [k,v] of expected.patterns){const x=actual.patterns.get(k);if(!x)missing.push(k);else if(exactBytes(v,x))matching.push(k);else changed.push(k)}
+ for(const k of actual.patterns.keys())if(!expected.patterns.has(k))extra.push(k);
+ for(let t=0;t<4;t++){if(expected.header[196+t*16]!==actual.header[196+t*16])active.push(address(t,expected.header[196+t*16])+' → '+address(t,actual.header[196+t*16]));if(chainList(expected,t)!==chainList(actual,t))chains.push(names[t]+': '+chainList(expected,t)+' → '+chainList(actual,t))}
+ const label=ks=>ks.map(k=>address(+k[0],Number(k.split(':')[1]))).join(', ');
+ return {matching,missing,changed,extra,active,chains,summary:'Coinciden por dirección: '+matching.length+'/'+expected.patterns.size+(matching.length?' ('+label(matching)+')':'')+(missing.length?' | Faltan: '+label(missing):'')+(changed.length?' | Diferentes: '+label(changed):'')+(extra.length?' | Adicionales: '+label(extra):'')+(active.length?' | Activos distintos: '+active.join(', '):'')+(chains.length?' | Cadenas distintas: '+chains.join('; '):'')};
+}
+function renderPatternMap(){
+ $('patterns').replaceChildren();
+ for(let t=0;t<4;t++){
+  let row=document.createElement('div');row.className='pattern-row';row.style.setProperty('--tc',colors[t]);
+  let label=document.createElement('button');label.className='track'+(t===track?' sel':'');label.innerHTML='<strong>'+names[t]+'</strong><small>'+address(t,project.header[196+16*t])+'</small>';label.title='Pista '+names[t]+' · reproducción prevista '+address(t,project.header[196+16*t]);label.disabled=busy;label.onclick=()=>{if(busy)return;track=t;pattern=Number(project.header[196+16*t])<16?project.header[196+16*t]:0;page=0;selected=null;render()};row.append(label);
+  for(let p=0;p<16;p++){
+   const raw=project.patterns.get(key(t,p)),protectedBlock=isOpaque(t,raw),playing=project.header[196+16*t]===p,editing=t===track&&p===pattern;
+   let b=document.createElement('button');b.textContent=String(p+1).padStart(2,'0')+(protectedBlock?' !':'');b.className='pat'+(raw?' exists':'')+(protectedBlock?' opaque':'')+(playing?' playing':'')+(editing?' sel':'');b.disabled=busy;
+   b.title=address(t,p)+' · '+(protectedBlock?'bloque protegido':raw?codec.name(raw)+' · incluido en el envío':'vacío / no incluido')+(playing?' · activo previsto':'')+(editing?' · en edición':'');b.setAttribute('aria-label',b.title);
+   b.onclick=()=>{if(busy)return;track=t;pattern=p;page=0;selected=null;render()};row.append(b)
+  }
+  $('patterns').append(row)
+ }
+ $('patternCount').textContent=project.patterns.size+' / 64 patrones incluidos';
+ $('observed').textContent=hardwareObserved?'Última lectura del hardware (no en vivo): '+activeList(hardwareObserved):'Hardware: sin lectura de comprobación del buffer actual.';
+}
+function render(){stopPreview();const a=project.patterns.get(key(track,pattern)),opaque=selectedOpaque(),unknown=opaqueKeys(project);$('projectName').value=codec.name(project.header);$('bpm').value=((project.header[21]<<8)|project.header[20])/10;$('editState').textContent=dirty?'Cambios sin guardar':'Sin cambios';$('source').textContent=unknown.length?'Proyecto con '+unknown.length+' bloque(s) protegido(s). El archivo local conserva los datos originales.':project.origin==='device'?'Proyecto leído del dispositivo · listo para enviar':project.origin==='demo'?'Demostración local · se puede enviar como prueba':'Proyecto local · listo para enviar sin leer';
+ const repairKey=project.origin==='device'&&recoverableKey(project);
+ $('repair').classList.toggle('hidden',!repairKey);
+ $('writeGuard').classList.toggle('hidden',!unknown.length);$('writeGuard').textContent=unknown.length?'Escritura protegida: '+describeKeys(unknown)+'. '+(repairKey?'Se detectó la corrupción conocida. Selecciona el patrón marcado ! para retirarlo de tu copia local o recupera el buffer activo.':'Selecciona cada patrón marcado ! para retirarlo de la copia local o guarda el JSON para revisión.'):'';
+ $('opaqueNotice').textContent=opaque&&corruptionFingerprint(track,a)?'Corrupción conocida: estructura repetitiva y 2624 bytes FF consecutivos. No se pueden recuperar notas válidas de este bloque. El botón Recuperar buffer activo permite retirar exclusivamente el patrón dañado; no lo modifica automáticamente.':'La estructura de este bloque aún no está confirmada. Se conserva intacto en el archivo JSON del proyecto, sin sustituir la cabecera ni interpretar sus notas.';document.documentElement.style.setProperty('--tc',colors[track]);
+ renderPatternMap();$('patternTitle').textContent=(track===3?'Percusión · 16 salidas':'Piano roll · Pista '+names[track]);$('patternHint').textContent='Editando '+address(track,pattern)+' · activo previsto: '+address(track,project.header[196+track*16])+' · cadena: '+chainList(project,track);$('activatePattern').textContent='Preparar '+address(track,pattern)+' para reproducir';
+ $('editorBody').classList.toggle('hidden',!a||opaque);$('empty').classList.toggle('hidden',!!a);$('opaque').classList.toggle('hidden',!opaque);$('opaqueInfo').textContent=opaque?'Firma '+hex(Array.from(a.slice(0,4)))+' · '+a.length+' bytes · nombre aparente: '+codec.name(a):'';if(opaque){$('grid').replaceChildren();$('pages').replaceChildren();$('resolveOpaque').textContent=referencedPattern(project,track,pattern)?'Reemplazar por patrón vacío':'Retirar de copia local'}$('modeLabel').classList.toggle('hidden',track===3);$('octaveControls').classList.toggle('hidden',track===3);
+ if(a&&!opaque){renderTiming(a);$('patternName').value=codec.name(a);$('length').value=a[20];$('mode').value=a[23];$('pages').innerHTML='';for(let i=0;i<4;i++){let b=document.createElement('button');b.textContent=(i*16+1)+'–'+(i*16+16);b.className=page===i?'active':'';b.onclick=()=>{if(busy)return;page=i;renderGrid()};$('pages').append(b)}renderGrid()}buttons()}
+function renderTiming(a){let f=tim.read(a,track),d=tim.seconds(a,track,tim.bpm(project.header));
+ $('lengths').replaceChildren();for(let len of [1,2,4,8,16,32,64]){let b=document.createElement('button');b.textContent=len;b.className=f.length===len?'active':'';b.disabled=busy;b.onclick=()=>modify(()=>{tim.set(a,track,{length:len});page=Math.min(page,Math.floor((len-1)/16));selected=null});$('lengths').append(b)}
+ $('divisions').replaceChildren();for(let speed of [3,2,1,0]){let b=document.createElement('button');b.textContent='1/'+tim.divisions[speed]+(speed===3?'*':'');b.className=f.speed===speed?'active':'';b.disabled=busy;b.title=speed===3?'Código 3: el manual dice 1/4 y el TXT dice 1/2, pendiente de verificar.':'División de hardware';b.onclick=()=>{if(busy)return;modify(()=>tim.set(a,track,{speed}))};$('divisions').append(b)}
+ $('triplet').checked=f.triplet;$('direction').value=f.direction;$('polyRhythm').checked=f.poly;$('swing').value=tim.swing(project.header,track);
+ $('stepDuration').textContent=(d.step*1000).toFixed(1)+' ms / paso';$('patternDuration').textContent=(f.speed===3?'≈ ':'')+d.pattern.toFixed(2)+' s · '+d.bars.toFixed(2)+' compases 4/4';$('timingCaution').textContent='* 1/4: código 3 pendiente de validar en el equipo.';
+ renderInspector();
+}
+function eventOffset(a,t,step,n){if(t===3){let q=32+n*384+step*6;return a[q+3]&128?q:null}let base=32+step*48;for(let i=0;i<8;i++){let q=base+i*5;if((a[q+4]&16)&&a[q]===n)return q}return null}
+function renderInspector(){let a=project.patterns.get(key(track,pattern)),q=null;if(a&&!selectedOpaque()&&selected&&selected.t===track&&selected.p===pattern)q=eventOffset(a,track,selected.step,selected.n);let valid=q!==null;$('eventControls').classList.toggle('hidden',!valid);$('eventHint').classList.toggle('hidden',valid);if(valid){$('eventTitle').textContent=(track===3?'D'+(selected.n+1):noteName(selected.n))+' · Paso '+(selected.step+1);$('evVel').value=a[q+(track===3?0:1)]/2;$('evGate').value=a[q+(track===3?2:3)];$('eventWarning').textContent=track!==3&&a[32+selected.step*48+45]?'Gate de paso ya definido: puede prevalecer sobre el gate de esta nota.':''}else $('eventTitle').textContent='Inspector de eventos'}
+function gridAdd(cls,txt){let el=document.createElement('div');el.className=cls;el.textContent=txt;$('grid').append(el);return el}
+function renderGrid(){let a=project.patterns.get(key(track,pattern));if(!a||selectedOpaque())return;$('grid').replaceChildren();for(let i=0;i<4;i++)$('pages').children[i]?.classList.toggle('active',i===page);gridAdd('ghead',track===3?'Subpista':'Nota');for(let s=0;s<16;s++)gridAdd('ghead'+(s%4===0?' bar':'')+(page*16+s>=a[20]?' out':''),page*16+s+1);let drum=track===3,rows=drum?16:24;$('range').textContent=noteName(low)+' – '+noteName(Math.min(127,low+23));for(let i=0;i<rows;i++){let n=drum?i:low+23-i;let sharp=!drum&&pitches[n%12].includes('#');gridAdd('key'+(sharp?' sharp':'')+(drum?' drum':''),drum?'D'+(i+1):noteName(n));for(let s=0;s<16;s++){let step=page*16+s,active=drum?(a[32+384*n+6*step+3]&128?1:0):getNote(a,step,n);let c=document.createElement('button');c.className='cell'+(sharp?' sharp':'')+(drum?' drum':'')+(s%4===0?' beat':'')+(active===1?' on':active===2?' ghost':'')+(step>=a[20]?' out':'')+(selected&&selected.t===track&&selected.p===pattern&&selected.step===step&&selected.n===n?' selected':'');c.disabled=busy||step>=a[20];c.title=(drum?'D'+(n+1):noteName(n))+' · Paso '+(step+1);c.setAttribute('aria-label',c.title);c.setAttribute('aria-pressed',String(!!active));const inspect=e=>{e.preventDefault();if(busy||!active||selectedOpaque()||project.patterns.get(key(track,pattern))!==a)return;selected={t:track,p:pattern,step,n};renderGrid();renderInspector()};c.oncontextmenu=inspect;c.onclick=e=>{if(busy||selectedOpaque()||project.patterns.get(key(track,pattern))!==a)return;if(e.shiftKey){inspect(e);return}try{stopPreview();const before=clone(project),v=clamp($('vel').value,1,127,100),g=clamp($('gate').value,1,100,75);if(drum)setDrum(a,n,step,v,g);else setNote(a,step,n,v,g);remember(before);dirty=true;renderGrid();renderInspector();$('editState').textContent='Cambios sin guardar';buttons()}catch(e){status(e.message,true)}};$('grid').append(c)}}}
+function clamp(v,min,max,f){let n=Number(v);return Number.isFinite(n)&&String(v).trim()!==''?Math.max(min,Math.min(max,Math.round(n))):f}
+function remember(b=clone(project)){history.push(b);if(history.length>35)history.shift()}
+function modify(fn){if(busy||selectedOpaque())return;remember();fn();dirty=true;syncMask(project);render()}
+function download(p,filename){const blob=new Blob([serialize(p)],{type:'application/json'});let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+function fileName(prefix,p){return prefix+'-'+(codec.name(p.header)||'proyecto').replace(/[^A-Za-z0-9_-]+/g,'_')+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.sq64studio.json'}
+function ask(title,body,ok='Continuar'){return new Promise(resolve=>{let d=$('confirm');$('confirmTitle').textContent=title;$('confirmText').textContent=body;$('okConfirm').textContent=ok;let close=x=>{d.close();resolve(x)};$('cancelConfirm').onclick=()=>close(false);$('okConfirm').onclick=()=>close(true);d.oncancel=e=>{e.preventDefault();close(false)};d.showModal()})}
+function ports(){for(const [id,arr] of [['input',[...midi.inputs.values()]],['output',[...midi.outputs.values()]]]){const el=$(id),old=el.value;el.innerHTML='';for(const p of arr){let o=document.createElement('option');o.value=p.id;o.textContent=p.name||p.id;el.append(o)}if(arr.some(p=>p.id===old))el.value=old;else {const guess=arr.find(p=>/SQ.?64/i.test(p.name||'')&&/SEQ/i.test(p.name||''))||arr.find(p=>/SQ.?64/i.test(p.name||'')&&/MIDI IN|MIDI OUT|SOUND|CTRL/i.test(p.name||''))||arr.find(p=>/SQ.?64/i.test(p.name||''));if(guess)el.value=guess.id}}}
+function connectionStatus(msg,err=false){$('connectionStatus').textContent=msg;$('connectionStatus').classList.toggle('err',err)}
+function trace(msg){traceLines.push(new Date().toLocaleTimeString()+' '+msg);if(traceLines.length>300)traceLines.shift();$('trace').value=traceLines.join('\n');$('trace').scrollTop=$('trace').scrollHeight}
+function hex(a){return a.slice(0,32).map(n=>n.toString(16).padStart(2,'0').toUpperCase()).join(' ')+(a.length>32?' … ('+a.length+' bytes)':'')}
+function invalidate(){channel=null;lastTransfer=null;hardwareObserved=null;$('lastWrite').textContent='No se ha enviado un proyecto en esta conexión.';$('connection').textContent='Sin identificar';$('connection').classList.remove('ok');connectionStatus('Puertos seleccionados. Pulsa Identificar SQ-64.');buttons()}
+function identityChannel(a){if(a.length===15&&a[0]===0xf0&&a[1]===0x7e&&a[2]<16&&a[3]===6&&a[4]===2&&a[5]===0x42&&a[6]===0x60&&a[7]===1&&a[8]===0&&a[9]===0&&a[14]===0xf7)return a[2];if(a.length===15&&a[0]===0xf0&&a[1]===0x42&&a[2]===0x50&&a[3]===1&&a[4]<16&&a[5]===0x35&&a[6]===0x60&&a[7]===1&&a[8]===0&&a[9]===0&&a[14]===0xf7)return a[4];return null}
+async function identifyDevice(){
+ channel=null;
+ const probes=[{label:'Identidad MIDI universal',msg:[0xf0,0x7e,0x7f,0x06,0x01,0xf7]},{label:'Búsqueda de dispositivo KORG',msg:[0xf0,0x42,0x50,0x00,0x35,0xf7]}];
+ for(const p of probes){connectionStatus('Probando '+p.label+'…');try{const r=await exchange(p.msg,a=>identityChannel(a)!==null,3000);channel=identityChannel(r);return channel}catch(e){trace(p.label+': '+e.message)}}
+ // Algunos dispositivos responden al ID explícito en vez del universal.
+ for(const g of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]){connectionStatus('Buscando canal MIDI '+(g+1)+' de 16…');try{const r=await exchange([0xf0,0x7e,g,6,1,0xf7],a=>identityChannel(a)!==null,350);channel=identityChannel(r);return channel}catch{}}
+ throw Error('No recibí una identificación válida del SQ-64. Abre Diagnóstico MIDI y comparte el registro. No se escribió nada en el equipo.');
+}
+function onReceive(e){let a=Array.from(e.data);if(a[0]===0xf0)trace('RX '+hex(a));if(waiter&&waiter.accept(a)){const w=waiter;waiter=null;clearTimeout(w.timer);w.resolve(a)}}
+function exchange(message,accept,timeout=8000){if(waiter)throw Error('Hay otra transferencia en curso');return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{waiter=null;reject(Error('El SQ-64 no respondió. Comprueba los puertos, el modo MIDI y que esté detenido.'))},timeout);waiter={accept,resolve,timer};try{trace('TX '+hex(message));output.send(message)}catch(e){clearTimeout(timer);waiter=null;reject(e)}})}
+function isHeader(a){return a.length>=8&&a[0]===0xf0&&a[1]===0x42&&a[2]===(0x30|channel)&&a[3]===0&&a[4]===1&&a[5]===0x60&&a.at(-1)===0xf7}
+const NAK={0x24:'Equipo ocupado',0x25:'Parámetro incorrecto',0x26:'Formato incorrecto',0x30:'Sin datos'};
+async function request(fn,payload,expected,index=null){const r=await exchange(codec.msg(channel,fn,...payload),a=>isHeader(a)&&(a[6]===expected||a[6] in NAK));if(r[6] in NAK){const e=Error(NAK[r[6]]+' (0x'+r[6].toString(16)+')');e.code=r[6];throw e}if(index!==null&&r[7]!==index)throw Error('Respuesta de patrón o memoria diferente de la solicitada');return r}
+async function command(fn,payload=[]){return request(fn,payload,0x23)}
+async function readProject(slot='current',progress=(s,n)=>status(s,false,n)){if(slot!=='current')throw Error('Lectura directa de memorias deshabilitada. Carga el proyecto en el SQ-64 y lee el buffer activo.');let p,entered=false;try{entered=true;let r=await request(0x11,[],0x41);let h=codec.validate(codec.unpack(r.slice(7,-1),512),512,'PROJ');p={header:h,patterns:new Map(),origin:'device'};let list=[];for(let t=0;t<4;t++)for(let pat=0;pat<16;pat++)if(mask(h,t,pat))list.push([t,pat]);let done=0;for(let [t,pat] of list){let id=t===3?pat:(t<<4)|pat;progress('Leyendo pista '+names[t]+' · patrón '+(pat+1)+' ('+(done+1)+'/'+list.length+')',5+90*done/list.length);let r=await request(t===3?0x19:0x18,[id],t===3?0x49:0x48,id);let size=t===3?6176:3104,raw;try{raw=validatePattern(t,codec.unpack(r.slice(8,-1),size),{allowOpaque:true})}catch(e){trace('ERROR pista '+names[t]+' patrón '+(pat+1)+': '+e.message);throw Error('Pista '+names[t]+' patrón '+(pat+1)+': '+e.message)};if(isOpaque(t,raw))trace('PROTEGIDO: pista '+names[t]+' patrón '+(pat+1)+' ('+raw.length+' bytes), inicio '+hex(Array.from(raw.slice(0,32)))+'; bloque conservado sin interpretar.');p.patterns.set(key(t,pat),raw);done++}await command(0x70);entered=false;return p}finally{if(entered){try{await command(0x70);trace('Cierre de sesión confirmado')}catch(e){trace('ERROR cierre de sesión: '+e.message);invalidate();$('diagDetails').open=true;throw Error('No se confirmó el cierre SysEx. Detén la prueba y reinicia el SQ-64 antes de volver a transferir. '+e.message)}}}}
+async function writeProject(p,slot='current'){if(slot!=='current')throw Error('Escritura directa de memorias deshabilitada. Envía al proyecto activo y guarda manualmente desde el SQ-64.');let entered=false;const snapshot=clone(p);syncMask(snapshot);assertWritable(snapshot);try{entered=true;await command(0x41,codec.pack(snapshot.header));const keys=[...snapshot.patterns.keys()].sort((a,b)=>{let [ta,pa]=a.split(':').map(Number),[tb,pb]=b.split(':').map(Number);return ta-tb||pa-pb});for(let i=0;i<keys.length;i++){let k=keys[i],[t,pat]=k.split(':').map(Number),id=t===3?pat:(t<<4)|pat;status('Enviando '+address(t,pat)+' ('+(i+1)+'/'+keys.length+')',false,5+90*i/keys.length);trace('Dirección del patrón '+address(t,pat)+' · función 0x'+(t===3?'49':'48')+' · índice 0x'+id.toString(16).padStart(2,'0').toUpperCase());await command(t===3?0x49:0x48,[id,...codec.pack(snapshot.patterns.get(k))])}await command(0x70);entered=false}finally{if(entered){try{await command(0x70);trace('Cierre de sesión confirmado')}catch(e){trace('ERROR cierre de sesión: '+e.message);invalidate();$('diagDetails').open=true;throw Error('No se confirmó el cierre SysEx. Detén la prueba y reinicia el SQ-64 antes de volver a transferir. '+e.message)}}}}
+function compare(a,b){if([0,1,2,3].some(t=>a.header[196+t*16]!==b.header[196+t*16])||codec.name(a.header)!==codec.name(b.header)||a.header[20]!==b.header[20]||a.header[21]!==b.header[21]||a.patterns.size!==b.patterns.size)return false;for(let [k,v] of a.patterns){const x=b.patterns.get(k);if(!x||x.length!==v.length||v.some((n,i)=>x[i]!==n))return false}return true}
+function clearNotes(a,t){if(t===3){for(let i=0;i<1024;i++)a[32+i*6+3]&=127}else{for(let i=0;i<64;i++){let o=32+i*48;a.fill(0,o,o+40);a[o+47]&=254}}}
+async function task(fn){if(busy)return;stopPreview();busy=true;buttons();renderPatternMap();renderGrid();try{await fn()}catch(e){trace('ERROR: '+e.message);$('diagDetails').open=true;status(e.message,true,0)}finally{busy=false;render()}}
+$('discover').onclick=()=>task(async()=>{if(!navigator.requestMIDIAccess)throw Error('Web MIDI no está disponible. Abre la app con Edge o Chrome desde localhost.');midi=await navigator.requestMIDIAccess({sysex:true});if(!midi.sysexEnabled)throw Error('Permite acceso MIDI SysEx en el navegador.');ports();midi.onstatechange=e=>{
+ const p=e.port; if(p)trace('Puerto '+(p.name||p.id)+': '+p.state+' / '+p.connection);
+ // Opening a port is NOT a disconnection. Do not clear the channel on "open".
+ if((input&&input.state==='disconnected')||(output&&output.state==='disconnected')){channel=null;lastTransfer=null;hardwareObserved=null;renderPatternMap();$('lastWrite').textContent='SQ-64 desconectado.';$('connection').textContent='Desconectado';$('connection').classList.remove('ok');connectionStatus('El SQ-64 se desconectó. Vuelve a detectar puertos.',true);buttons()}
+ if(!busy&&p?.state==='disconnected')ports()
+};trace('SysEx permitido. Entradas: '+[...midi.inputs.values()].map(p=>p.name).join(', ')+' | Salidas: '+[...midi.outputs.values()].map(p=>p.name).join(', '));invalidate();status('Selecciona el puerto de entrada y de salida del SQ-64 y pulsa Identificar.',false,0)});
+$('input').onchange=$('output').onchange=invalidate;
+$('identify').onclick=()=>task(async()=>{
+ invalidate();
+ trace('Inicio de identificación');
+ try{
+  const oldInput=input,oldOutput=output;
+  input=midi.inputs.get($('input').value);output=midi.outputs.get($('output').value);
+  if(!input||!output)throw Error('Selecciona ambos puertos del SQ-64.');
+  if(oldInput&&oldInput!==input){oldInput.onmidimessage=null;await oldInput.close()}
+  if(oldOutput&&oldOutput!==output)await oldOutput.close();
+  input.onmidimessage=onReceive;
+  connectionStatus('Abriendo puertos MIDI…');trace('Abriendo entrada '+input.name+' / salida '+output.name);
+  await input.open();await output.open();
+  await identifyDevice();
+  if(input.state!=='connected'||output.state!=='connected')throw Error('El equipo se desconectó.');
+  $('connection').textContent='SQ-64 conectado · canal '+(channel+1);$('connection').classList.add('ok');connectionStatus('¡Conectado! Canal '+(channel+1)+'. Puedes leer o enviar al proyecto activo independientemente.');status('Identidad del SQ-64 confirmada.',false,100);trace('Identificación correcta: canal '+(channel+1));
+ }catch(e){channel=null;connectionStatus(e.message,true);$('diagDetails').open=true;trace('ERROR: '+e.message);throw e}
+});
+$('copyTrace').onclick=async()=>{try{await navigator.clipboard.writeText($('trace').value);connectionStatus('Diagnóstico copiado. Pégalo en el chat.')}catch{$('trace').focus();$('trace').select();connectionStatus('Registro seleccionado. Pulsa Ctrl+C para copiar.')}};
+$('read').onclick=async()=>{if(dirty&&!await ask('¿Reemplazar las ediciones locales?','Guarda el archivo local primero si quieres conservar estos cambios.'))return;task(async()=>{connectionStatus('Leyendo proyecto…');hardwareObserved=null;try{project=await readProject('current');hardwareObserved=clone(project)}catch(e){connectionStatus('Error de lectura: '+e.message,true);$('diagDetails').open=true;throw e}const unknown=opaqueKeys(project);connectionStatus('Lectura correcta: '+project.patterns.size+' patrones.'+(unknown.length?' '+unknown.length+' protegido(s).':''));if(unknown.length){trace('Lectura completa. Bloques protegidos: '+describeKeys(unknown));$('diagDetails').open=true}dirty=false;history=[];track=0;pattern=0;page=0;selected=null;status('Lectura completa: '+project.patterns.size+' patrones.'+(unknown.length?' '+unknown.length+' protegido(s). Selecciona los patrones marcados ! para retirarlos o reemplazarlos en la copia local. Los bloques protegidos no se pueden enviar.':' Puedes editar y guardar un respaldo.'),false,100)})};
+$('write').onclick=()=>task(async()=>{
+ if(channel===null)throw Error('Identifica el SQ-64 antes de enviar.');
+ const source=clone(project);assertWritable(source);
+ const slot='current',backup=$('backupBefore').checked;
+ const warning='Se reemplazará el proyecto activo del SQ-64, no una memoria seleccionada desde el software. Incluye todos los patrones; los no enviados quedarán vacíos. Detén la reproducción y carga previamente el banco que quieras editar. Después de enviar, no cambies de proyecto antes de guardar físicamente.';
+ const sendMap=' Patrones incluidos: '+manifest(source)+'. Activos previstos: '+activeList(source)+'. Editando '+address(track,pattern)+'. '+(source.header[196+track*16]!==pattern?'El patrón editado no es el activo previsto de su pista; cancela y prepáralo primero si quieres escucharlo al enviar. ':'');
+ const localWarning=source.origin!=='device'?' La plantilla local aún requiere validación física.':'';
+ if(backup){
+  if(!await ask('Respaldar antes de enviar',warning+sendMap+localWarning+' Primero se intentará leer el proyecto activo.','Leer y respaldar'))return;
+  let snapshot;try{snapshot=await readProject(slot,(s,n)=>status('Respaldo: '+s,false,n))}catch(e){throw Error('Falló el respaldo; no se envió nada. Si aceptas sobrescribir sin respaldo, desmarca la opción y vuelve a pulsar Enviar al SQ-64. '+e.message)}
+  download(snapshot,fileName('RESPALDO',snapshot));
+  if(opaqueKeys(snapshot).length)throw Error('El respaldo contiene bloques protegidos que no se pueden restaurar. Se inició su descarga. No se escribió nada. Si quieres reemplazar todo el proyecto activo, desmarca el respaldo y confirma explícitamente el envío directo.');
+  if(!await ask('Verifica el respaldo',warning+sendMap+' Confirma que se descargó el archivo RESPALDO.','Enviar proyecto')){status('Envío cancelado. No se modificó el proyecto.',false,0);return}
+ }else{
+  if(!await ask('¿Enviar al proyecto activo?',warning+sendMap+localWarning+' No se leerá ni respaldará el buffer. Su contenido anterior puede perderse.','Enviar sin respaldo')){status('Envío cancelado. No se modificó el proyecto.',false,0);return}
+ }
+ lastTransfer=null;hardwareObserved=null;$('lastWrite').textContent='Envío en curso…';
+ try{await writeProject(source,slot)}catch(e){$('lastWrite').textContent='Envío interrumpido. El buffer puede haber cambiado.';throw Error('Transferencia interrumpida. El buffer puede haber cambiado; no repitas a ciegas. '+e.message)}
+ lastTransfer={snapshot:source,slot};
+ $('lastWrite').textContent='ACK recibido · proyecto enviado al buffer. Pendiente de guardado manual en el SQ-64.';
+ status('Envío aceptado por el SQ-64: '+source.patterns.size+' patrones. Prueba la reproducción y, si es correcta, guarda manualmente en la memoria que elijas desde el SQ-64. No cargues otro proyecto antes de guardar. Verificar buffer activo es opcional y no confirma persistencia.',false,100);
+});
+$('verify').onclick=()=>task(async()=>{
+ if(channel===null||!lastTransfer)throw Error('No hay una transferencia reciente para verificar.');
+ const sent=lastTransfer;
+ try{
+  hardwareObserved=null;
+  const found=await readProject('current',(s,n)=>status('Verificación: '+s,false,n));
+  hardwareObserved=clone(found);
+  const report=patternReport(sent.snapshot,found);
+  trace('VERIFICACIÓN POR DIRECCIÓN: '+report.summary);
+  if(report.missing.length||report.changed.length||report.extra.length){
+   $('lastWrite').textContent='ACK recibido · diferencias en los patrones.';
+   $('diagDetails').open=true;status(report.summary+'. No se puede confirmar la ubicación de todos los patrones; conserva el JSON y no guardes permanentemente hasta revisar las diferencias.',true,100);return
+  }
+  const exact=sameProjectExact(sent.snapshot,found);
+  const timingSame=sent.snapshot.header[20]===found.header[20]&&sent.snapshot.header[21]===found.header[21],nameSame=codec.name(sent.snapshot.header)===codec.name(found.header);
+  const selectedDiff=!!(report.active.length||report.chains.length);
+  $('lastWrite').textContent=exact?'Buffer comprobado byte por byte · guardado físico no confirmado.':selectedDiff?'Patrones en sus direcciones correctas; selección o cadena distinta.':'Patrones en sus direcciones correctas; cabecera con diferencias.';
+  status(report.summary+'. '+(selectedDiff?'Los datos sí llegaron a sus pistas y patrones; revisa la selección/cadena antes de reproducir. ':exact?'Cabecera idéntica. ':'Cabecera con diferencias. ')+(!timingSame?'Tempo distinto. ':'')+(!nameSame?'Nombre de proyecto distinto. ':'')+'Esta lectura solo verifica el buffer actual. El proyecto local no se modificó.',!exact,100);
+
+ }catch(e){$('lastWrite').textContent='ACK recibido · verificación no completada.';throw Error('El envío anterior recibió ACK; solo falló la lectura de comprobación. El proyecto local se conserva. '+e.message)}
+});
+$('resolveOpaque').onclick=()=>task(async()=>{
+ const t=track,pat=pattern,k=key(t,pat),plan=resolveLocalBlock(project,t,pat);
+ download(project,fileName('RESPALDO-BLOQUE-PROTEGIDO',project));
+ if(!await ask(plan.replaced?'¿Reemplazar el patrón protegido?':'¿Retirar el patrón protegido?',describeKeys([k])+' se '+(plan.replaced?'reemplazará por un patrón vacío porque está activo o referenciado.':'retirará únicamente del proyecto local.')+' Confirma que se descargó el respaldo con el bloque original. No se enviará nada al hardware. Conservarás todos los demás patrones y podrás deshacer la operación.','Aplicar a copia local')){status('Copia local sin cambios.',false,0);return}
+ remember();project=plan.result;dirty=true;selected=null;page=0;status('Patrón protegido '+(plan.replaced?'reemplazado':'retirado')+' de la copia local. '+(opaqueKeys(project).length?'Todavía hay bloques protegidos.':'Listo para enviar al proyecto activo sin leerlo previamente.'),false,100);
+});
+$('repair').onclick=()=>task(async()=>{
+  if(channel===null)throw Error('Identifica el SQ-64 antes de recuperar el buffer.');
+  const expected=clone(project),plan=recoveryPlan(expected);
+  status('Recuperación: leyendo nuevamente el buffer activo sin escribir…',false,0);
+  const fresh=await readProject('current',(s,n)=>status('Comprobación: '+s,false,n));
+  if(!sameProjectExact(expected,fresh))throw Error('El buffer activo cambió o la copia local fue editada. Pulsa Leer proyecto del SQ-64 con Proyecto activo (buffer) y vuelve a comprobar. No se envió ningún proyecto.');
+  const confirmed=recoveryPlan(fresh);
+  download(fresh,fileName('RESPALDO-ANTES-DE-RECUPERAR',fresh));
+  if(!await ask('¿Retirar el patrón dañado del buffer?',describeKeys([confirmed.k])+' se eliminará del buffer activo. Se conservarán los otros '+confirmed.repaired.patterns.size+' patrones y los ajustes del proyecto. Confirma que descargaste el JSON original. Este bloque dañado no se puede restaurar como patrón válido. La operación reenvía el proyecto completo SIN ese bloque, y luego lo relee. No escribe directamente en una memoria permanente.','Retirar patrón y comprobar')){status('Recuperación cancelada. No se modificó el SQ-64.',false,0);return}
+  // Recheck after confirmation, so hardware changes while the dialog was
+  // open cause a safe cancellation rather than overwriting the new state.
+  status('Verificando que el buffer no cambió durante la confirmación…',false,0);
+  const latest=await readProject('current');
+  if(!sameProjectExact(fresh,latest))throw Error('El buffer cambió mientras confirmabas. Recuperación cancelada; no se envió ningún proyecto.');
+  try{
+   lastTransfer=null;hardwareObserved=null;$('lastWrite').textContent='Recuperación en curso…';
+   await writeProject(confirmed.repaired,'current');
+   lastTransfer={snapshot:clone(confirmed.repaired),slot:'current'};$('lastWrite').textContent='Recuperación enviada · ACK recibido.';
+   status('Recuperación: releyendo buffer activo…',false,0);
+   const result=await readProject('current');
+   project=result;hardwareObserved=clone(result);dirty=false;history=[];track=0;pattern=0;page=0;selected=null;
+   if(!sameProjectExact(confirmed.repaired,result)){connectionStatus('Recuperación no verificada.',true);status('El buffer devuelto no coincide exactamente con lo esperado. Conserva el respaldo. No repitas la operación ni guardes en la memoria del SQ-64 hasta revisar el diagnóstico.',true,100);return}
+   $('lastWrite').textContent='Buffer recuperado byte por byte · guardado físico no confirmado.';connectionStatus('Recuperación comprobada: '+result.patterns.size+' patrones válidos.');status('Recuperación comprobada. El patrón dañado se retiró y los demás se conservaron byte por byte. Prueba la reproducción. Guarda desde el SQ-64 solo si el resultado es correcto.',false,100);
+  }catch(e){throw Error('Recuperación interrumpida: el buffer puede haber cambiado. No guardes en memoria permanente. Conserva el respaldo. '+e.message)}
+});
+$('save').onclick=$('saveOpaque').onclick=()=>{download(project,fileName('SQ64',project));dirty=false;render();status('Se inició la descarga del archivo local.')};
+$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;if(dirty&&!await ask('¿Abrir otro proyecto?','Los cambios actuales se reemplazarán.'))return;try{if(f.size>1e6)throw Error('Archivo demasiado grande para esta versión');project=deserialize(await f.text());history=[];dirty=false;track=0;pattern=0;page=0;render();status('Archivo local abierto: '+project.patterns.size+' patrones.'+(opaqueKeys(project).length?' Bloques protegidos conservados; escritura deshabilitada.':''))}catch(e){status(e.message,true)}};
+function updateMidiPreview(){
+ if(!midiImport)return;
+ const config={sourceIndex:Number($('midiSource').value),target:Number($('midiTarget').value),start:Number($('midiStart').value),division:Number($('midiDivision').value),chunkSize:Number($('midiChunk').value),trim:$('midiTrim').checked,useTempo:$('midiTempo').checked,makeChain:$('midiChain').checked};
+ try{midiPlan=midiImportPlan(project,midiImport.data,config);$('midiPreview').textContent=importPreviewText(midiPlan,midiImport.data);$('midiPreview').classList.remove('err');$('midiApply').disabled=false}
+ catch(e){midiPlan=null;$('midiPreview').textContent=e.message;$('midiPreview').classList.add('err');$('midiApply').disabled=true}
+}
+$('importMidi').onclick=()=>{if(!busy)$('midiFile').click()};
+$('midiFile').onchange=async()=>{
+ const file=$('midiFile').files[0];$('midiFile').value='';if(!file||busy)return;
+ try{
+  if(file.size>8*1024*1024)throw Error('Selecciona un MIDI de menos de 8 MB.');
+  const data=parseMidiFile(new Uint8Array(await file.arrayBuffer()));if(busy)return;
+  midiImport={data,name:file.name};$('midiSource').replaceChildren();
+  data.sources.forEach((source,i)=>{let opt=document.createElement('option');opt.value=String(i);opt.textContent=source.name+' · canal '+(source.channel+1)+' · '+source.notes.length+' notas';$('midiSource').append(opt)});
+  $('midiStart').replaceChildren();for(let i=0;i<16;i++){let opt=document.createElement('option');opt.value=String(i);opt.textContent=String(i+1).padStart(2,'0');$('midiStart').append(opt)}
+  $('midiFileInfo').textContent=file.name+' · tipo '+data.format+' · '+data.ppq+' PPQ · '+data.tempo.toFixed(1)+' BPM inicial';
+  $('midiSource').value='0';$('midiTarget').value=String(track);$('midiStart').value=String(pattern);$('midiDivision').value='16';$('midiChunk').value='64';$('midiTempo').checked=true;$('midiChain').checked=true;$('midiTrim').checked=false;
+  updateMidiPreview();$('midiImportDialog').showModal();
+ }catch(e){midiImport=null;midiPlan=null;status('Importación MIDI: '+e.message,true,0)}
+};
+for(const id of ['midiSource','midiTarget','midiStart','midiDivision','midiChunk','midiTempo','midiChain','midiTrim'])$(id).onchange=updateMidiPreview;
+$('midiCancel').onclick=()=>{$('midiImportDialog').close();midiImport=null;midiPlan=null};
+$('midiImportDialog').oncancel=()=>{midiImport=null;midiPlan=null};
+$('midiApply').onclick=()=>{
+ if(busy||!midiImport||!midiPlan)return;updateMidiPreview();if(!midiPlan)return;
+ const plan=midiPlan;remember();project=plan.result;track=plan.config.target;pattern=plan.config.start;page=0;selected=null;dirty=true;
+ if(track!==3){const first=plan.source.notes[0].note;low=Math.max(0,Math.min(104,Math.floor(first/12)*12-12))}
+ $('midiImportDialog').close();midiImport=null;midiPlan=null;render();status('MIDI importado: '+plan.placed+' eventos en '+plan.used.length+' patrones. Revisa el piano roll y guarda el JSON o envía al SQ-64 cuando estés listo.',false,100);
+};
+$('newProject').onclick=async()=>{if(dirty&&!await ask('¿Crear un proyecto nuevo?','Guarda tus cambios locales primero si quieres conservarlos.'))return;project=newProject();dirty=false;history=[];track=0;pattern=0;page=0;selected=null;render();status('Proyecto local vacío. Puedes programar y enviar sin leer el SQ-64.',false,0)};
+$('demo').onclick=async()=>{if(dirty&&!await ask('¿Volver a la demostración?','Las ediciones locales actuales se reemplazarán.'))return;project=demo();dirty=false;history=[];track=0;pattern=0;page=0;selected=null;render();status('Proyecto de demostración. Puedes enviarlo al proyecto activo de prueba que puedas sobrescribir.',false,0)};
+$('projectName').onchange=e=>modify(()=>codec.setName(project.header,e.target.value));$('bpm').onchange=e=>modify(()=>{tim.setBpm(project.header,e.target.value)});$('patternName').onchange=e=>modify(()=>codec.setName(project.patterns.get(key(track,pattern)),e.target.value));$('length').onchange=e=>modify(()=>{tim.set(project.patterns.get(key(track,pattern)),track,{length:clamp(e.target.value,1,64,16)});page=Math.min(page,Math.floor((project.patterns.get(key(track,pattern))[20]-1)/16))});$('mode').onchange=e=>modify(()=>project.patterns.get(key(track,pattern))[23]=Number(e.target.value));
+$('tap').onclick=()=>{let now=performance.now();if(taps.length&&now-taps.at(-1)>2000)taps=[];taps.push(now);if(taps.length>5)taps.shift();if(taps.length>=2){let bpm=60000*(taps.length-1)/(taps.at(-1)-taps[0]);modify(()=>tim.setBpm(project.header,bpm));status('Tempo calculado: '+tim.bpm(project.header).toFixed(1)+' BPM.') }else status('Pulsa Tap continuamente al ritmo deseado.')};
+$('triplet').onchange=e=>modify(()=>tim.set(project.patterns.get(key(track,pattern)),track,{triplet:e.target.checked}));$('direction').onchange=e=>modify(()=>tim.set(project.patterns.get(key(track,pattern)),track,{direction:Number(e.target.value)}));$('polyRhythm').onchange=e=>modify(()=>tim.set(project.patterns.get(key(track,pattern)),track,{poly:e.target.checked}));$('swing').onchange=e=>modify(()=>tim.setSwing(project.header,track,e.target.value));
+$('applyEvent').onclick=()=>{let a=project.patterns.get(key(track,pattern));if(!selected||!a||selectedOpaque())return;let q=eventOffset(a,track,selected.step,selected.n);if(q===null)return;modify(()=>{let v=Math.max(1,Math.min(254,Math.round((Number($('evVel').value)||100)*2))),g=clamp($('evGate').value,0,100,75);a[q+(track===3?0:1)]=v;a[q+(track===3?2:3)]=g})};
+$('preListen').onclick=togglePreview;
+window.addEventListener?.('pagehide',stopPreview);
+$('activatePattern').onclick=async()=>{
+ if(busy||selectedOpaque()||!project.patterns.has(key(track,pattern)))return;
+ const t=track,pat=pattern,base=project,count=project.header[24+t];
+ if(count!==1&&!await ask('¿Reproducir un solo patrón en esta pista?','La pista '+names[t]+' tiene la cadena '+chainList(project,t)+'. Preparar '+address(t,pat)+' ajustará la cadena de esta pista a un solo patrón. Los datos de todos los patrones y las demás pistas se conservarán.','Preparar '+address(t,pat)))return;
+ if(project!==base||busy||track!==t||pattern!==pat)return;
+ modify(()=>{preparePlayback(project,t,pat);status(address(t,pat)+' preparado como patrón activo y único paso de cadena de pista '+names[t]+'. No se escribió al SQ-64. Envía el proyecto para probarlo.')})
+};
+$('newPattern').onclick=$('make').onclick=()=>modify(()=>project.patterns.set(key(track,pattern),newPattern(track,pattern)));
+$('clearPattern').onclick=async()=>{if(await ask('¿Vaciar notas del patrón?','Elimina los eventos de este patrón; los demás patrones y ajustes de cabecera se conservan.','Vaciar notas'))modify(()=>{let a=project.patterns.get(key(track,pattern));clearNotes(a,track)})};
+$('undo').onclick=()=>{if(history.length&&!busy){project=history.pop();dirty=true;render()}};
+$('octDown').onclick=()=>{low=Math.max(0,low-12);renderGrid()};$('octUp').onclick=()=>{low=Math.min(128-24,low+12);renderGrid()};
+// Exposed only for local automated tests; no network service.
+window.SQ64={clearNotes,codec,tim,demo,serialize,deserialize,newPattern,setNote,getNote,setDrum,compare,mask,readProject,writeProject,isOpaque,opaqueKeys,validatePattern,assertWritable,corruptionFingerprint,recoverableKey,recoveryPlan,sameProjectExact,newProject,resolveLocalBlock,referencedPattern,preparePlayback,patternReport,manifest,parseMidiFile,midiImportPlan,importPreviewText,previewPlan};
+render();
+</script></body></html>
